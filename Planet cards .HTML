@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>My Planet Cards</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: aliceblue;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 { color: crimson;}
+        .p {color:crimson}
+
+        .card {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background-color: white;
+            border: 1px solid crimson;
+            border-radius: 12px;
+            width: 200px;
+            padding: 20px;
+        }
+
+        .planet name { 
+            font-size: 22px;
+            font-weight: bold;
+            color: crimson;
+        }
+        .planet-fact {color: lightblue; margin-top: 10px;font-size: 14px}
+        button {
+            background-color: crimson;
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+       
+</head>
+<body>
+     <h1>My Planet Cards</h1>
+      <p> Use Javascript to make planet cards.</p>
+     < button onclick="showPlanetCards()">Show Planet Cards</button>
+    <div class="card">
+        <div id="card1"></div>
+        <div id="card2"></div>
+        <div id="card3"></div>
+
+    </div>
+
+    <script>
+           class Planet 
+              constructor (name, fact){
+                this.name = name;
+                this.fact = fact;
+             }
+
+             describe () {
+                return this.name + ": " + this.fact;
+             }
+
+             fuction showPlanetCards() {
+                const planet1 = new Planet("Mars", "None as the red planet.");
+                const planet2 = new Planet("Saturn", "Has a ring made of ice.");
+                const planet3 = new Planet("Earth", "The only planet thats supports life.");
+
+                document.getElementById("card1").innerHTML =
+                "<div class='planet-name'>" + planet1.name + "</div>" +
+                "<div class='planet-fact'>" + p1.describe() + "</div></div>";
+
+                document.getElementById("card2").innerHTML =
+                "<div class='planet-name'>" + planet2.name + "</div>" + 
+                "<div class='planet-fact'>" + p2.describe() + "</div></div>";
+
+                document.getElementById("card3").innerHTML =
+                "<div class='planet-name'>" + planet3.name + "</div>" + 
+                "<div class='planet-fact'>" + p3.describe() + "</div></div>";
+             
+
+    
+
+    
+    
+</body>
+</html>
