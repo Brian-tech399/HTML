@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>My Play List Sorter</title>
+    <link rel="stylesheet"href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body { background : lavender; }
+        h1, h3 { color: darkviolet; }
+        .box { background :white; color:darkviolet; }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+
+      <h1 class="card mb-1">My Play List Sorter</h1> 
+      <p class="text-muted mb-4 ">Sort and Label your music playlist using JavaScript  array methods!</p>
+
+      <!-- TOPIC 1 & 2 : sort() and reverse() -->
+       <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="Card Title">Song Names</h3>
+            <button class="btn btn-primary mr-2" onclick="sortLeast()">Least played First </button>
+            <button class="btn btn-primary" onclick="sortMost()">Most played First </button>
+            <div id="nameResults" class="box p-3 mt-3 rounded"></div>
+        </div>
+       </div>
+
+       <!-- TOPIC 3: sort() with  compare function -->
+        <div class="card mb-4">
+            <div class="card-body"> 
+                <h3 class="Card Title">PLay Counts</h3>
+                <button class="btn btn-primary mr-2" onclick="sortLeast()">Least played First </button>
+                <button class="btn btn-primary" onclick="sortMost()">Most played First </button>
+                <div id="countResults" class="box p-3 mt-3 rounded"></div>
+            </div>
+        </div>
+
+        <!-- TOPIC 4: map() -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="Card Title">Label every PLay Counts</h3>
+                <button class="btn btn-primary" onclick="addLabels()">Add Plays Labels</button>
+                <div id="labelResults" class="box p-3 mt-3 rounded"></div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <script>
+        var songs = ["Zoom", "Bounce", "Glow", "Rush", "Spark"]; //TOPIC 1 & 2
+        var plays = [5, 2, 8, 1, 4]; //TOPIC 3
+
+        document.getElementById("nameResults").innerHTML = "Songs: " + songs;
+        document.getElementById("countResults").innerHTML = "Plays: " + plays;
+    </script>
+    
+    
+</body>
+</html>
