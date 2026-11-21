@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>My Magic Word Lab</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <Style>
+        body { background : lightyellow; }
+        h1, h3 { color: darkorange; }
+        .box { background :white; color:darkorange; }
+    </Style>
+</head>
+<body>
+    <div class="container py-4">
+        <h1 class="mb-1">My Magic Word Lab</h1>
+        <p class="text-muted mb-4">Discover types, switch them, find and swap words, and catch sneaky errors!</p>
+        <!--TOPIC 1:typeof-->
+        <div class="card mb-4"><div class="card-body">
+            <h3 class="card-title">What Types is it?</h3>
+            <button class="btn btn-warning mr-2" onclick="checkType()">Reveal the Types!</button>
+            <div id="typeResult" class="box p-3 mt-3 rounded">Type a number above then press a button!</div>
+
+        </div> </div>
+
+
+        <!--TOPIC 2: string()and Number()-->
+        <div class="card mb-4"><div class="card-body">
+            <h3 class="card-title">Switch the Types!</h3>
+            <input  id="numIn" class="form-control mb-2" placeholder="Type a number or word here (try:32)">
+            <button class="btn btn-warning mr-2" onclick="ToStr()">Turn into test!</button>
+            <button class="btn btn-warning" onclick="ToNum()">Turn into number!</button>
+            <div id="convResult" class="box p-3 mt-3 rounded">Type a number above then press a button!</div>
+        </div></div>
+        <!--TOPIC 3: search()and replace()-->
+        <div class="card mb-4"><div class="card-body">
+            <h3 class="card-title">Find and Swap Words!</h3>
+            <input  id="findW" class="form-control mb-2" placeholder="Word to find (try: dragon)">
+            <input id="replaceW" class="form-control mb-2" placeholder="Swap it with (try: wizard)">
+            <button class="btn btn-warning mr-2" onclick="doSearch()">Find the Word!</button>
+            <button class="btn btn-warning" onclick="doReplace()">Swap it!</button>
+            <div id="srResult" class="box p-3 mt-3 rounded">Sentence:The dragon flew over the big castle.</div>
+        </div></div>
+
+    </div>
+
+    
+</body>
+</html>
