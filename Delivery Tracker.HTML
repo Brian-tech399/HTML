@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>MY Delivery Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: aliceblue;
+            text-align: center;
+            padding: 30px;
+        }
+
+      
+
+        h1 {
+            color: #ff5A43;
+        }
+
+        button {
+            background: #ff5A43;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 25px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .div {
+        
+            border: 1px solid #4facfe;
+            border-radius: 6px;
+            padding:  8px  12px;
+            margin: 6px auto;
+            text-align: left;
+            width: 280px;
+        }
+    </style>
+</head>
+<body>
+    <h1>MY Delivery Tracker</h1>
+    <button onclick="saveOrder()">Save Order</button>
+    <button onclick="StartDelivery()">Start Delivery</button>
+
+    <div>JSON Text: <span id="json-Text"></span></div>
+    <div>Loaded items: <span id="loaded-Items"></span></div>
+    <div>Loaded Price: <span id="loaded-Price"></span></div>
+    <div>Status: <span id="status"></span></div>
+    <div>Result: <span id="result"></span></div>
+
+    <script>
+        //JSON -the order  stored as a JavaScript object
+        let order = {
+            items: "Pizza",
+            price: 5,
+            status: "My Snack Shop",
+
+        };
+
+        //JSON.stringify()and Jason.parse()
+        function saveOrder() {
+            let JsonText = JSON.stringify(order);
+            let loadedOrder = JSON.parse(JsonText);
+
+            document.getElementById("json-Text").textContent = JsonText;
+            document.getElementById("loaded-Items").textContent = loadedOrder.items;
+            document.getElementById("loaded-Price").textContent = loadedOrder.price;
+            document.getElementById("status").textContent = loadedOrder.status;
+        }
+
+        //delay()- waits ms millisecond -do not change this 
+        function delay (ms) {
+            return new Promise(function (resolve) {
+                setTimeout(resolve, ms);
+            });
+        }
+
+        async function StartDelivery() {
+            document.getElementById("result").innerHTML="";
+            
+            
+        }
+
+
+
+    </script>
+    
+</body>
+</html>
