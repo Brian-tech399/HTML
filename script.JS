@@ -1,18 +1,23 @@
-var myform = document.getElementById("myForm");
-var myinput = document.getElementById("myinput");
-var myitem = document.getElementById("myitem");
+function ShowTime() {
+    var date = new Date();
+    var h = date.getHours();
+    var m = date.getMinutes();
+    var s = date.getSeconds();
+    var session = "AM";
 
-myform.addEventListener("sumbmit", function(event){event.preventDefault();
-createitem(myinput.value);
-})
+    if(h>12){
+        h=h-12;
+        session = "PM";
+    }
 
-function createItem(inputItems) {
-    var items = `<li>${inputItems} <button onclick="deleteItem(this)">Delete</button></li>`;
-    myitem.insertAdjacentHTML("beforeend", items)
-    myinput.value = "";
-    myinput.focus();
+    h=(h<10) ? "0" + h : h;
+    m=(m<10) ? "0" + m : m;
+    s=(s<10) ? "0" + s : s;
+
+    var time = h + ":" + m + ":" + s + " " + session;
+    document.getElementById("MyClockDisplay").innerHTML = time;
+    SetTimeout(ShowTime, 1000);
+
 }
 
-function deleteElement(ElementToDelete) {
-    ElementToDelete.parentElement.remove();
-}
+ShowTime();
