@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html >
+<head>
+    
+    <title>Rolling Dice</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Helvetica, sans-serif;
+            #dice {font-size: 320px;}
+            #dice:hover {cursor: pointer;}
+        }
+    </style>
+</head>
+<body>
+    <div>Click on the dice...</div>
+    <div id="dice" onclick="StopStart()"></div>
+
+
+    <script> 
+        var dices = ["&#9856;", "&#9857;", "&#9858;", "&#9859;", "&#9860;", "&#9861;"];
+        var stop = true;
+        var dice = t;
+
+        function Change () {
+            var random = Math.floor(Math.random() * 6);
+            dice.innerHTML = dices[random];
+        }
+        
+        function StopStart() {
+            if (stop) {
+                stop = false;
+                dice = document.getElementById("dice");
+                interval = setInterval(Change, 100);
+            } else {
+                stop = true;
+                clearInterval(t);
+            }
+        }
+
+        Window.onload = function() {
+            dice = document.getElementById("dice");
+            StopStart();
+        };
+
+    </script>
+
+</body>
+</html>
+    
