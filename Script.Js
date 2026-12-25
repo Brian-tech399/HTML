@@ -1,55 +1,27 @@
-window.onload = function(){
 
-    var seconds = 0;
-    var miliseconds = 0;
+let number = document.getElementById("number");
+let status = document.getElementById("status");
 
-    var displaySeconds = document.getElementById("seconds");
-    var displayMiliseconds = document.getElementById("miliseconds");
+let isRunning = true;
+let clickCount = 0;
 
-    var startButton = document.getElementById("start");
-    var stopButton = document.getElementById("stop");
-    var resetButton = document.getElementById("reset");
+function changeNumber() {
+    if (isRunning) {
+        let randomNumber = Math.floor(Math.random() * 10) + 1;
+        number.innerHTML = randomNumber;
+    }
+}
 
-    var interval;
+setInterval(changeNumber, 1000);
 
-    startButton.onclick = function(){
-        clearInterval(interval);
-        interval = setInterval(startTimer, 10);
-    };
+function toggleNumber() {
+    clickCount++;
 
-    stopButton.onclick = function(){
-        clearInterval(interval);
-    };
-
-    resetButton.onclick = function(){
-        clearInterval(interval);
-
-        seconds = 0;
-        miliseconds = 0;
-
-        displayMiliseconds.innerHTML = "00";
-        displaySeconds.innerHTML = "00";
-    };
-    
-    function startTimer(){
-        miliseconds++;
-        if(miliseconds <= 9){
-            displayMiliseconds.innerHTML = "0" + miliseconds;
-        }
-        if(miliseconds > 9){
-            displayMiliseconds.innerHTML = miliseconds;
-        }
-        
-        if(miliseconds > 99){
-            seconds++;
-            displaySeconds.innerHTML = "0" + seconds;
-
-            miliseconds = 0;
-            displayMiliseconds.innerHTML = "00";
-        }
-
-        if(seconds > 9){
-            displaySeconds.innerHTML = seconds;
-        }
+    if (clickCount % 2 !== 0) {
+        isRunning = false;
+        status.innerHTML = "Stopped! Click again to start.";
+    } else {
+        isRunning = true;
+        status.innerHTML = "Running! Click to stop.";
     }
 }

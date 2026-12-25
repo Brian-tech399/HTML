@@ -1,0 +1,31 @@
+body {
+    background: #111827;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+#number {
+    font-size: 100px;
+    font-weight: bold;
+    color: #22c55e;
+    cursor: pointer;
+    margin: 30px;
+}
+
+#number:hover {
+    color: #facc15;
+}
+
+#status {
+    font-size: 20px;
+    color: #38bdf8;
+}
